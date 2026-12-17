@@ -1,2 +1,2 @@
 # LateSummerChores
-Maid doing chores
+A maid doing chores
