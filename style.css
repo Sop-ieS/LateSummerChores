@@ -254,3 +254,120 @@ html, body {
     margin-top: 1.4rem;
   }
 }
+/* ========================================== */
+/* 【區塊 3】轉場 Loading 與 選角色畫面樣式       */
+/* ========================================== */
+
+/* 共用全畫面遮罩（鎖在 16:9 遊戲框內） */
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 9, 8, 0.92);
+  backdrop-filter: blur(4px);
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+/* 隱藏狀態 */
+.screen-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Loading 畫面 --- */
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* 預設的古典細圈轉場動畫（之後放自己的圖/動畫時可刪掉） */
+.loading-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(235, 226, 211, 0.18);
+  border-top-color: #ebe2d3;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 你之後放進來的自製圖片 / GIF / 影片尺寸控制 */
+.loading-media {
+  max-width: 180px;   /* 可依你的動畫大小微調 */
+  max-height: 180px;
+  object-fit: contain;
+}
+
+.loading-text {
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  color: rgba(235, 226, 211, 0.78);
+}
+
+/* --- 選角色畫面 --- */
+.role-panel {
+  text-align: center;
+  padding: 2rem;
+  max-width: 82%;
+}
+
+.role-question {
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  letter-spacing: 0.08em;
+  color: #f3ece0;
+  margin-bottom: 2.2rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.role-choices {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.role-btn {
+  min-width: 160px;
+  padding: 1.1rem 1.8rem;
+  background: rgba(24, 20, 17, 0.72);
+  border: 1px solid rgba(235, 226, 211, 0.32);
+  border-radius: 4px;
+  color: #ebe2d3;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.role-btn:hover,
+.role-btn:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(255, 244, 214, 0.8);
+  background: rgba(42, 34, 28, 0.88);
+  color: #fff8eb;
+}
+
+.role-title {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: 0.14em;
+}
+
+.role-sub {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(235, 226, 211, 0.65);
+}
