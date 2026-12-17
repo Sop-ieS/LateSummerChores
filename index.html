@@ -8,9 +8,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Late summer chores</title>
   <!-- 引入古典襯線字體 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Story+Script&display=swap" rel="stylesheet">
   <!-- 連結外部樣式表 -->
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -51,6 +51,38 @@
     <button type="button" id="sound-toggle" class="sound-btn" aria-label="Toggle sound" title="Sound">
       ♪
     </button>
+    <!-- ========================================== -->
+<!-- 【區塊 2】Loading 轉場畫面（可放自製動畫/圖片） -->
+<!-- ========================================== -->
+<div id="loading-screen" class="screen-overlay is-hidden">
+  <div class="loading-box">
+    <!-- 【這裡預留給你放圖片或動畫！】 -->
+    <!-- 做好後，把下方預設的 .loading-spinner 刪掉，改成：
+         <img src="你的動畫檔名.gif" alt="Loading" class="loading-media">
+         或是影片：<video src="你的動畫.webm" autoplay loop muted playsinline class="loading-media"></video> -->
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Loading...</p>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 【區塊 3】選擇角色畫面（男僕 / 女僕）            -->
+<!-- ========================================== -->
+<div id="role-screen" class="screen-overlay is-hidden">
+  <div class="role-panel">
+    <p class="role-question">在盛夏的差事開始之前，莊園該如何稱呼你？</p>
+    <div class="role-choices">
+      <button type="button" class="role-btn" data-role="footman">
+        <span class="role-title">男僕</span>
+        <span class="role-sub">Valet</span>
+      </button>
+      <button type="button" class="role-btn" data-role="maid">
+        <span class="role-title">女僕</span>
+        <span class="role-sub">Maid</span>
+      </button>
+    </div>
+  </div>
+</div>
   </section>
 
   <!-- 連結外部遊戲邏輯 -->
