@@ -78,6 +78,18 @@ html, body {
   box-shadow: 0 0 12px rgba(255, 230, 170, 0.8);
 }
 
+/* 塵埃種類 3：偶爾出現的半透明超大圓光點（柔和光斑感） */
+.dust--orb {
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.28) 0%,
+    rgba(255, 232, 175, 0.12) 60%,
+    rgba(255, 232, 175, 0) 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 232, 175, 0.18);
+  filter: blur(1px);
+}
+
 @keyframes floatDust {
   0% {
     transform: translateY(0) translateX(0);
