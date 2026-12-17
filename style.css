@@ -103,7 +103,7 @@ html, body {
 .cover-content {
   position: absolute;
   top: 74%;
-  right: 4.5%;
+  right: 2.5%;
   width: 28%;
   transform: translateY(-50%);
   z-index: 3;
