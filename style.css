@@ -146,7 +146,7 @@ html, body {
   transform: translateX(4px);
 }
 
-/* 圖示容器重疊在同一個位置，靠透明度切換 */
+/* 圖示容器：平常並排在 Start 文字正左邊 */
 .icon-wrap {
   position: relative;
   width: 24px;
@@ -154,16 +154,32 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.icon-default,
+/* 預設菱形：正常佔位顯示 */
+.icon-default {
+  opacity: 1;
+}
+
+/* Hover 圖示：平常藏起來不佔位，滑鼠移過去再疊上來 */
 .icon-hover {
   position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  left: 0.4rem; /* 對應 .start-hit-area 左側的 padding: 0.4rem */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 滑鼠移過去時切換 */
+.start-hit-area:hover .icon-default,
+.start-hit-area:focus-visible .icon-default {
+  opacity: 0;
+}
+
+.start-hit-area:hover .icon-hover,
+.start-hit-area:focus-visible .icon-hover {
+  opacity: 1;
 }
 
 /* 平常：顯示預設圖示，隱藏 hover 圖示 */
