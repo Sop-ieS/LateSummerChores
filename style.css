@@ -103,7 +103,7 @@ html, body {
 .cover-content {
   position: absolute;
   top: 74%;          /* 往下移到 chores 下方；想再下移可改 76%，想往上可改 70% */
-  right: 4.5%;       /* 靠右對齊標題那側；想更靠右可改 3%，想往左可改 7% */
+  right: 2.5%;       /* 靠右對齊標題那側；想更靠右可改 3%，想往左可改 7% */
   width: 28%;        /* 寬度收斂在右半邊深色區內 */
   transform: translateY(-50%);
   z-index: 3;
