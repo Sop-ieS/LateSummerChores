@@ -66,3 +66,50 @@ if (soundBtn) {
     soundBtn.classList.toggle("is-muted", !isSoundOn);
   });
 }
+// ==========================================
+// 【區塊 2】Start → Loading 轉場 → 選角色邏輯
+// ==========================================
+(function initScreenFlow() {
+  const startBtn = document.querySelector(".start-hit-area");
+  const loadingScreen = document.getElementById("loading-screen");
+  const roleScreen = document.getElementById("role-screen");
+  const roleBtns = document.querySelectorAll(".role-btn");
+
+  // 記錄玩家選的角色（"footman" 或 "maid"）
+  window.playerRole = null;
+
+  // 點擊 Start 按鈕
+  if (startBtn && loadingScreen && roleScreen) {
+    startBtn.addEventListener("click", () => {
+      // 1. 先顯示 Loading 畫面
+      loadingScreen.classList.remove("is-hidden");
+
+      // 2. 停留 1.8 秒（可依你的動畫長度改毫秒，1800 = 1.8 秒）後切到選角色
+      setTimeout(() => {
+        loadingScreen.classList.add("is-hidden");
+        roleScreen.classList.remove("is-hidden");
+      }, 1800);
+    });
+  }
+
+  // 點擊「男僕」或「女僕」
+  roleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.playerRole = btn.dataset.role; // 存下 "footman" 或 "maid"
+      console.log("玩家選擇的角色：", window.playerRole);
+
+      // 這裡之後會接第 1 天劇情！目前先用 Loading 過場測試
+      loadingScreen.classList.remove("is-hidden");
+      roleScreen.classList.add("is-hidden");
+
+      setTimeout(() => {
+        loadingScreen.classList.add("is-hidden");
+        alert(
+          window.playerRole === "footman"
+            ? "已選擇：男僕（接下來準備進入第 1 天！）"
+            : "已選擇：女僕（接下來準備進入第 1 天！）"
+        );
+      }, 1000);
+    });
+  });
+})();
