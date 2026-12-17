@@ -190,7 +190,8 @@ html, body {
 
 /* Start 文字 */
 .start-text {
-  font-size: 2.75rem;
+  font-family: "Story Script", cursive;
+  font-size: 2.8rem;
   letter-spacing: 0.08em;
 }
 
