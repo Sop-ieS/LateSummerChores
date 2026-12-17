@@ -99,17 +99,17 @@ html, body {
 /* 【區塊 2】封面文字、Start 按鈕與音效開關      */
 /* ========================================== */
 
-/* 右側封面內容區：對齊標題下方（chores 底下） */
+/* 右側封面內容區：對齊標題下方並靠右對齊 */
 .cover-content {
   position: absolute;
-  top: 74%;          /* 往下移到 chores 下方；想再下移可改 76%，想往上可改 70% */
-  right: 2.5%;       /* 靠右對齊標題那側；想更靠右可改 3%，想往左可改 7% */
-  width: 28%;        /* 寬度收斂在右半邊深色區內 */
+  top: 74%;
+  right: 4.5%;
+  width: 28%;
   transform: translateY(-50%);
   z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end; /* 讓 Start 與作者名都靠右對齊 */
 }
 
 /* 【重點】隱藏邊框、但整塊長方形範圍都可點選的 Start 按鈕 */
@@ -121,7 +121,7 @@ html, body {
   padding: 0.75rem 1.4rem 0.75rem 0.4rem; /* 擴大可點選的隱形長方形 Padding */
   background: transparent; /* 隱藏背景框，維持乾淨畫面 */
   border: 1px solid transparent; /* 隱藏邊框（想看範圍時可暫時改成 1px dashed rgba(255,255,255,0.3)） */
-  color: #ebe2d3;
+  color: #fffbf0;
   cursor: pointer;
   outline: none;
   transition: color 0.25s ease, transform 0.25s ease;
@@ -130,7 +130,7 @@ html, body {
 /* 鍵盤操作或滑鼠移入整塊範圍時 */
 .start-hit-area:hover,
 .start-hit-area:focus-visible {
-  color: #fff8eb;
+  color: #faeb96;
   transform: translateX(4px);
 }
 
@@ -182,26 +182,12 @@ html, body {
   letter-spacing: 0.08em;
 }
 
-/* 預留的 Continue 按鈕樣式 */
-.continue-btn {
-  margin-top: 0.5rem;
-  padding: 0.4rem 0.8rem;
-  background: transparent;
-  border: none;
-  color: rgba(235, 226, 211, 0.72);
-  font-family: inherit;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-}
-.continue-btn:hover {
-  color: #fff8eb;
-}
-
 /* 作者名稱 */
 .author-name {
   margin-top: 2.2rem;
-  font-size: 1.5rem;
+  width: 100%;
+  text-align: right;
+  font-size: 0.95rem;
   letter-spacing: 0.1em;
   color: rgba(235, 226, 211, 0.68);
 }
