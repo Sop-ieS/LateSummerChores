@@ -1,1 +1,227 @@
+/* 基本重設，讓滿版排版一致 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #120f0d; /* 圖片載入前的深色底，避免白屏閃爍 */
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* 封面滿版容器：請把 images/cover.jpg 改成你實際上傳到 GitHub 的封面檔名與路徑 */
+.cover-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("images/cover.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 輕微暗角與右半邊深色補強，確保米白字體在深色牆面上清楚易讀 */
+.cover-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(10, 8, 7, 0.25) 55%,
+    rgba(10, 8, 7, 0.58) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 塵埃圖層：蓋在背景上方，但不擋住點擊 */
+#dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 單顆塵埃樣式 */
+.dust {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 244, 214, 0.85);
+  box-shadow: 0 0 6px rgba(255, 232, 175, 0.65);
+  animation: floatDust linear infinite;
+}
+
+@keyframes floatDust {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--max-opacity, 0.5);
+  }
+  80% {
+    opacity: var(--max-opacity, 0.5);
+  }
+  100% {
+    transform: translateY(-110px) translateX(35px);
+    opacity: 0;
+  }
+}
+
+/* 右側封面文字與按鈕區（可依你的封面構圖微調 left / right / top） */
+.cover-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: 46%;
+  margin-left: auto; /* 推到畫面右半邊深色牆面 */
+  padding-right: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* 遊戲主標題 */
+.game-title {
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem); /* 隨螢幕大小自動縮放，不會爆版 */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: #f3ece0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  margin-bottom: 1.8rem;
+}
+
+/* 【重點】隱藏邊框、但整塊長方形範圍都可點選的 Start 按鈕 */
+.start-hit-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.4rem 0.75rem 0.4rem; /* 擴大可點選的隱形長方形 Padding */
+  background: transparent; /* 隱藏背景框，維持乾淨畫面 */
+  border: 1px solid transparent; /* 隱藏邊框（想看範圍時可暫時改成 1px dashed rgba(255,255,255,0.3)） */
+  color: #ebe2d3;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* 鍵盤操作或滑鼠移入整塊範圍時 */
+.start-hit-area:hover,
+.start-hit-area:focus-visible {
+  color: #fff8eb;
+  transform: translateX(4px);
+}
+
+/* 圖示容器重疊在同一個位置，靠透明度切換 */
+.icon-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-default,
+.icon-hover {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* 平常：顯示預設圖示，隱藏 hover 圖示 */
+.icon-default {
+  opacity: 1;
+  transform: scale(1);
+}
+.icon-hover {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+/* 滑鼠移到整塊按鈕上時：預設圖示淡出，hover 圖示淡入 */
+.start-hit-area:hover .icon-default,
+.start-hit-area:focus-visible .icon-default {
+  opacity: 0;
+  transform: scale(0.85);
+}
+.start-hit-area:hover .icon-hover,
+.start-hit-area:focus-visible .icon-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Start 文字 */
+.start-text {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  letter-spacing: 0.08em;
+}
+
+/* 預留的 Continue 按鈕樣式 */
+.continue-btn {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: none;
+  color: rgba(235, 226, 211, 0.72);
+  font-family: inherit;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.continue-btn:hover {
+  color: #fff8eb;
+}
+
+/* 作者名稱 */
+.author-name {
+  margin-top: 2.2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: rgba(235, 226, 211, 0.68);
+}
+
+/* 角落極低調音效按鈕 */
+.sound-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 224, 0.25);
+  background: rgba(15, 12, 10, 0.45);
+  color: rgba(243, 236, 224, 0.75);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.sound-btn.is-muted {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* 手機或較窄螢幕微調，避免文字擠在一起 */
+@media (max-width: 768px) {
+  .cover-content {
+    width: 58%;
+    padding-right: 5%;
+  }
+  .game-title {
+    margin-bottom: 1.2rem;
+  }
+  .author-name {
+    margin-top: 1.4rem;
+  }
+}
