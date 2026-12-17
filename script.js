@@ -1,3 +1,6 @@
+/* ========================================== */
+/* 【區塊 2】16:9 外框、背景圖與塵埃動畫設定      */
+/* ========================================== */
 // 1. 生成左側落地窗陽光區的飄動塵埃
 (function createDustParticles() {
   const dustLayer = document.getElementById("dust-layer");
