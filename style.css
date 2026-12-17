@@ -99,28 +99,17 @@ html, body {
 /* 【區塊 2】封面文字、Start 按鈕與音效開關      */
 /* ========================================== */
 
-/* 右側封面內容區（可依你的 16:9 構圖微調 top / right / width） */
+/* 右側封面內容區：對齊標題下方（chores 底下） */
 .cover-content {
   position: absolute;
-  top: 52%;
-  right: 6%;
-  width: 34%;
+  top: 74%;          /* 往下移到 chores 下方；想再下移可改 76%，想往上可改 70% */
+  right: 4.5%;       /* 靠右對齊標題那側；想更靠右可改 3%，想往左可改 7% */
+  width: 28%;        /* 寬度收斂在右半邊深色區內 */
   transform: translateY(-50%);
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-/* 遊戲主標題（若 index.html 已拿掉 h1，此段不影響） */
-.game-title {
-  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
-  color: #f3ece0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
-  margin-bottom: 1.8rem;
 }
 
 /* 【重點】隱藏邊框、但整塊長方形範圍都可點選的 Start 按鈕 */
@@ -189,7 +178,7 @@ html, body {
 
 /* Start 文字 */
 .start-text {
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-size: 2.75rem;
   letter-spacing: 0.08em;
 }
 
@@ -212,7 +201,7 @@ html, body {
 /* 作者名稱 */
 .author-name {
   margin-top: 2.2rem;
-  font-size: 0.95rem;
+  font-size: 1.5rem;
   letter-spacing: 0.1em;
   color: rgba(235, 226, 211, 0.68);
 }
