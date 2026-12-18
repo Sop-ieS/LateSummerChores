@@ -1,30 +1,265 @@
-/* 預設菱形：正常佔位顯示 */
+/* ========================================== */
+/* 【區塊 1】16:9 外框、背景圖與塵埃動畫設定      */
+/* ========================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b0908;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.cover-container {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  background-image: url("frontcover.PNG");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.cover-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(10, 8, 7, 0.25) 55%,
+    rgba(10, 8, 7, 0.58) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+#dust-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dust {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 244, 214, 0.85);
+  box-shadow: 0 0 6px rgba(255, 232, 175, 0.65);
+  animation: floatDust linear infinite;
+}
+
+.dust--normal {
+  box-shadow: 0 0 5px rgba(255, 232, 175, 0.6);
+}
+
+.dust--large {
+  background: rgba(255, 246, 222, 0.9);
+  box-shadow: 0 0 12px rgba(255, 230, 170, 0.8);
+}
+
+.dust--orb {
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.25) 0%,
+    rgba(255, 232, 175, 0.1) 55%,
+    rgba(255, 232, 175, 0) 100%
+  );
+  box-shadow: 0 0 32px rgba(255, 232, 175, 0.2);
+  filter: blur(2px);
+}
+
+@keyframes floatDust {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--max-opacity, 0.5);
+  }
+  80% {
+    opacity: var(--max-opacity, 0.5);
+  }
+  100% {
+    transform: translateY(-110px) translateX(35px);
+    opacity: 0;
+  }
+}
+
+/* ========================================== */
+/* 【區塊 2】封面文字、Start 按鈕與音效開關      */
+/* ========================================== */
+
+.cover-content {
+  position: absolute;
+  top: 74%;
+  right: 2.5%;
+  width: 28%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.start-hit-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.4rem 0.75rem 0.4rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #fffbf0;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.start-hit-area:hover,
+.start-hit-area:focus-visible {
+  color: #faeb96;
+  transform: translateX(4px);
+}
+
+.icon-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
 .icon-default {
   opacity: 1;
   transform: scale(1);
 }
 
-/* Hover 圖示：平常藏起來不佔位，滑鼠移過去再疊上來 */
 .icon-hover {
   position: absolute;
-  left: 0.4rem; /* 對應 .start-hit-area 左側的 padding: 0.4rem */
+  left: 0.4rem;
   opacity: 0;
   transform: scale(0.85);
   pointer-events: none;
 }
 
-/* 滑鼠移到整塊按鈕上時：預設圖示淡出，hover 圖示淡入 */
 .start-hit-area:hover .icon-default,
 .start-hit-area:focus-visible .icon-default {
   opacity: 0;
   transform: scale(0.85);
 }
+
 .start-hit-area:hover .icon-hover,
 .start-hit-area:focus-visible .icon-hover {
   opacity: 1;
   transform: scale(1);
 }
-/* --- 選角色畫面 --- */
+
+.start-text {
+  font-family: "Story Script", cursive;
+  font-size: 2.8rem;
+  letter-spacing: 0.08em;
+}
+
+.author-name {
+  margin-top: 2.2rem;
+  width: 100%;
+  text-align: right;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: rgba(235, 226, 211, 0.68);
+}
+
+.sound-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 236, 224, 0.25);
+  background: rgba(15, 12, 10, 0.45);
+  color: rgba(243, 236, 224, 0.75);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sound-btn.is-muted {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+@media (max-width: 768px) {
+  .cover-content {
+    width: 42%;
+    right: 4%;
+  }
+  .author-name {
+    margin-top: 1.4rem;
+  }
+}
+
+/* ========================================== */
+/* 【區塊 3】轉場 Loading 與 選角色畫面樣式       */
+/* ========================================== */
+
+.screen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 9, 8, 0.92);
+  backdrop-filter: blur(4px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.screen-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.loading-media {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  display: block;
+}
+
+.loading-text {
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  color: rgba(235, 226, 211, 0.78);
+}
+
 .role-panel {
   text-align: center;
   padding: 2rem;
@@ -48,7 +283,6 @@
   flex-wrap: wrap;
 }
 
-/* 直向容器：上方放人像，下方放按鈕 */
 .role-card {
   display: flex;
   flex-direction: column;
@@ -56,12 +290,44 @@
   gap: 1.2rem;
 }
 
-/* 角色人像大小 */
 .role-portrait {
   width: 150px;
   height: 150px;
   object-fit: contain;
   display: block;
-  /* 如果之後用黑底圖想讓黑底隱形，取消下一行註解即可： */
-  /* mix-blend-mode: screen; */
+}
+
+.role-btn {
+  min-width: 160px;
+  padding: 1.1rem 1.8rem;
+  background: rgba(24, 20, 17, 0.72);
+  border: 1px solid rgba(235, 226, 211, 0.32);
+  border-radius: 4px;
+  color: #ebe2d3;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.role-btn:hover,
+.role-btn:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(255, 244, 214, 0.8);
+  background: rgba(42, 34, 28, 0.88);
+  color: #fff8eb;
+}
+
+.role-title {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: 0.14em;
+}
+
+.role-sub {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(235, 226, 211, 0.65);
 }
