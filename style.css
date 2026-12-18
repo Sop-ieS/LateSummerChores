@@ -331,3 +331,93 @@ body {
   letter-spacing: 0.12em;
   color: rgba(235, 226, 211, 0.65);
 }
+/* ========================================== */
+/* 【區塊 4】第 1 天開場文字與模糊睜眼動畫        */
+/* ========================================== */
+
+#day1-intro {
+  cursor: pointer;
+  user-select: none; /* 防止連點時不小心選取到文字 */
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: #0b0908;
+  transition: filter 1.2s ease;
+}
+
+/* 剛睜眼時的模糊效果 */
+.intro-bg.is-blurry {
+  filter: blur(8px);
+}
+
+.intro-text-box {
+  position: relative;
+  z-index: 12;
+  max-width: 72%;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.intro-text {
+  font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  color: #f3ece0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+/* 「」內對話／想法：慢慢浮現 */
+.intro-text.is-fade-in {
+  animation: textFadeIn 1.4s ease forwards;
+}
+
+@keyframes textFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 橢圓眼皮遮罩（睜眼＋眨一下＋微模糊） */
+.eyelid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: #0b0908;
+  pointer-events: none;
+  /* 中央鏤空橢圓的遮罩 */
+  -webkit-mask-image: radial-gradient(ellipse 65% 2% at 50% 50%, transparent 98%, black 100%);
+  mask-image: radial-gradient(ellipse 65% 2% at 50% 50%, transparent 98%, black 100%);
+}
+
+.eyelid-overlay.is-opening {
+  animation: openEyelidsBlur 2.2s cubic-bezier(0.22, 0.9, 0.36, 1) forwards;
+}
+
+@keyframes openEyelidsBlur {
+  0% {
+    clip-path: ellipse(100% 0% at 50% 50%);
+    opacity: 1;
+  }
+  30% {
+    /* 稍微撐開 */
+    clip-path: ellipse(100% 22% at 50% 50%);
+    opacity: 1;
+  }
+  52% {
+    /* 眨一下閉回去 */
+    clip-path: ellipse(100% 6% at 50% 50%);
+    opacity: 1;
+  }
+  100% {
+    /* 完全睜開淡出 */
+    clip-path: ellipse(140% 140% at 50% 50%);
+    opacity: 0;
+  }
+}
