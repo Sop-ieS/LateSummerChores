@@ -125,9 +125,10 @@ if (soundBtn) {
       const nextAsset =
         selectedRole === "maid" ? LOADING_ASSETS.maid : LOADING_ASSETS.valet;
 
-      playLoading(nextAsset, 1800, () => {
-        // 這裡之後直接接「第 1 天」畫面顯示的函式！
-        console.log("準備進入第 1 天，角色：", window.playerRole);
+           playLoading(nextAsset, 1800, () => {
+        if (typeof window.startDay1Intro === "function") {
+          window.startDay1Intro();
+        }
       });
     });
   });
