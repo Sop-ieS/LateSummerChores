@@ -69,26 +69,35 @@
   </div>
 </div>
 
-<!-- ========================================== -->
-<!-- 【區塊 3】選擇角色畫面（男僕 / 女僕）            -->
-<!-- ========================================== -->
-<div id="role-screen" class="screen-overlay is-hidden">
-  <div class="role-panel">
-    <p class="role-question">在盛夏的差事開始之前，莊園該如何稱呼你？</p>
-    <div class="role-choices">
-      <button type="button" class="role-btn" data-role="valet">
-        <span class="role-title">男僕</span>
-        <span class="role-sub">Valet</span>
-      </button>
-      <button type="button" class="role-btn" data-role="maid">
-        <span class="role-title">女僕</span>
-        <span class="role-sub">Maid</span>
-      </button>
-    </div>
-  </div>
-</div>
-  </section>
+    <!-- ========================================== -->
+    <!-- 【區塊 3】選擇角色畫面（男僕 / 女僕）            -->
+    <!-- ========================================== -->
+    <div id="role-screen" class="screen-overlay is-hidden">
+      <div class="role-panel">
+        <p class="role-question">在盛夏的差事開始之前，莊園該如何稱呼你？</p>
+        <div class="role-choices">
+          <!-- 男僕：上人像 + 下按鈕 -->
+          <div class="role-card">
+            <img src="valet-portrait.png" alt="男僕" class="role-portrait" />
+            <button type="button" class="role-btn" data-role="valet">
+              <span class="role-title">男僕</span>
+              <span class="role-sub">Valet</span>
+            </button>
+          </div>
 
+          <!-- 女僕：上人像 + 下按鈕 -->
+          <div class="role-card">
+            <img src="maid-portrait.png" alt="女僕" class="role-portrait" />
+            <button type="button" class="role-btn" data-role="maid">
+              <span class="role-title">女僕</span>
+              <span class="role-sub">Maid</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
   <!-- 連結外部遊戲邏輯 -->
   <script src="script.js"></script>
 </body>
