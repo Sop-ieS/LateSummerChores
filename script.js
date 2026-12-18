@@ -17,7 +17,7 @@
     if (roll < 0.1) {
       // 【偶爾出現】半透明超大圓光點（約 10% 機率）
       dot.className = "dust dust--orb";
-      size = (Math.random() * 35 + 45).toFixed(1); // 45px ~ 80px（更有大型散景光斑感）
+      size = (Math.random() * 95 + 105).toFixed(1); // 45px ~ 80px（更有大型散景光斑感）
       maxOpacity = (Math.random() * 0.14 + 0.12).toFixed(2); // 半透明：0.12 ~ 0.26
     } else if (roll < 0.4) {
       // 【較大顆】原本設定的較大微粒（約 30% 機率）
