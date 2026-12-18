@@ -132,3 +132,111 @@ if (soundBtn) {
     });
   });
 })();
+// ==========================================
+// 【區塊 4】第 1 天開場演出控制器
+// ==========================================
+(function initDay1Intro() {
+  const introScreen = document.getElementById("day1-intro");
+  const introText = document.getElementById("intro-text");
+  const introBg = document.getElementById("intro-bg");
+  const eyelid = document.getElementById("eyelid-overlay");
+
+  // 劇本清單（之後想加台詞直接往陣列裡塞）
+  const INTRO_STEPS = [
+    { type: "text", content: "「熱。」", fade: true },
+    { type: "text", content: "熱得頭暈目眩，汗流浹背。", fade: false },
+    { type: "text", content: "在這個小房間裡，", fade: false },
+    { type: "text", content: "簡直能要了命。", fade: false },
+    { type: "wake" }, // （5）橢圓眼睛眨一下（有點模糊）
+  ];
+
+  let stepIndex = 0;
+  let isFading = false;
+  let isWaking = false;
+  let fadeTimer = null;
+
+  // 開始播第 1 天開場（提供給選角轉場結束後呼叫）
+  window.startDay1Intro = function () {
+    if (!introScreen) return;
+    stepIndex = 0;
+    isFading = false;
+    isWaking = false;
+    introScreen.classList.remove("is-hidden");
+    showStep(stepIndex);
+  };
+
+  function showStep(index) {
+    const step = INTRO_STEPS[index];
+    if (!step) {
+      // 開場結束，之後這裡直接接「四面空間」房間！
+      console.log("開場結束，準備進入四面空間");
+      return;
+    }
+
+    if (step.type === "text") {
+      introText.classList.remove("is-fade-in");
+      void introText.offsetWidth; // 重置動畫
+      introText.textContent = step.content;
+
+      if (step.fade) {
+        isFading = true;
+        introText.style.opacity = "";
+        introText.style.filter = "";
+        introText.classList.add("is-fade-in");
+
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(() => {
+          isFading = false;
+        }, 1400); // 對應 CSS 的 textFadeIn 1.4s
+      } else {
+        isFading = false;
+        introText.style.opacity = "1";
+        introText.style.filter = "none";
+      }
+    } else if (step.type === "wake") {
+      isWaking = true;
+      introText.textContent = "";
+
+      // 先讓背景模糊，再播睜眼＋眨一下
+      if (introBg) introBg.classList.add("is-blurry");
+      if (eyelid) {
+        eyelid.classList.remove("is-hidden", "is-opening");
+        void eyelid.offsetWidth;
+        eyelid.classList.add("is-opening");
+      }
+
+      // 眼睛眨開後半段慢慢對焦變清晰
+      setTimeout(() => {
+        if (introBg) introBg.classList.remove("is-blurry");
+      }, 1100);
+
+      setTimeout(() => {
+        if (eyelid) eyelid.classList.add("is-hidden");
+        isWaking = false;
+        stepIndex++;
+        showStep(stepIndex);
+      }, 2250);
+    }
+  }
+
+  // 點螢幕任何地方推進
+  if (introScreen) {
+    introScreen.addEventListener("click", () => {
+      if (isWaking) return; // 睜眼動畫播放中先鎖住
+
+      if (isFading) {
+        // 如果「」內淡入還在播：立刻中斷動畫，讓字完整呈現
+        clearTimeout(fadeTimer);
+        introText.classList.remove("is-fade-in");
+        introText.style.opacity = "1";
+        introText.style.filter = "none";
+        isFading = false;
+        return;
+      }
+
+      // 進入下一則
+      stepIndex++;
+      showStep(stepIndex);
+    });
+  }
+})();
