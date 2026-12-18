@@ -118,9 +118,9 @@ if (soundBtn) {
   }
 
   // 點擊男僕 / 女僕：依選擇切換「男僕或女僕動畫」→ 進入第 1 天
-  roleBtns.forEach((btn) => {
+    roleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const selectedRole = btn.dataset.role; // "footman" 或 "maid"
+      const selectedRole = btn.dataset.role; // "valet" 或 "maid"
       window.playerRole = selectedRole;
       roleScreen.classList.add("is-hidden");
 
@@ -133,4 +133,3 @@ if (soundBtn) {
       });
     });
   });
-})();
