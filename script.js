@@ -67,49 +67,70 @@ if (soundBtn) {
   });
 }
 // ==========================================
-// 【區塊 2】Start → Loading 轉場 → 選角色邏輯
+// 【區塊 2】三段式 Loading 轉場與選角邏輯
 // ==========================================
 (function initScreenFlow() {
   const startBtn = document.querySelector(".start-hit-area");
   const loadingScreen = document.getElementById("loading-screen");
+  const loadingMedia = document.getElementById("loading-media");
   const roleScreen = document.getElementById("role-screen");
   const roleBtns = document.querySelectorAll(".role-btn");
 
-  // 記錄玩家選的角色（"footman" 或 "maid"）
+  // 這裡集中放三個轉場動畫的檔名（之後換檔名只要改這三行！）
+  const LOADING_ASSETS = {
+    intro: "loading-intro.gif",     // 1. 選角前的固定轉場動畫
+    footman: "loading-footman.gif", // 2. 選男僕後的轉場動畫
+    maid: "loading-maid.gif",       // 3. 選女僕後的轉場動畫
+  };
+
   window.playerRole = null;
+  let loadingTimer = null;
 
-  // 點擊 Start 按鈕
-  if (startBtn && loadingScreen && roleScreen) {
+  // 共用轉場函式：先換好動畫圖檔 → 顯示 Loading → 結束後執行 callback
+  function playLoading(assetSrc, durationMs, onComplete) {
+    if (!loadingScreen) {
+      if (typeof onComplete === "function") onComplete();
+      return;
+    }
+
+    if (loadingMedia && assetSrc) {
+      loadingMedia.src = assetSrc;
+    }
+
+    clearTimeout(loadingTimer);
+    loadingScreen.classList.remove("is-hidden");
+
+    loadingTimer = setTimeout(() => {
+      loadingScreen.classList.add("is-hidden");
+      if (typeof onComplete === "function") {
+        onComplete();
+      }
+    }, durationMs);
+  }
+
+  // 點擊 Start：播「固定第一支動畫」→ 進入選角色畫面
+  if (startBtn && roleScreen) {
     startBtn.addEventListener("click", () => {
-      // 1. 先顯示 Loading 畫面
-      loadingScreen.classList.remove("is-hidden");
-
-      // 2. 停留 1.8 秒（可依你的動畫長度改毫秒，1800 = 1.8 秒）後切到選角色
-      setTimeout(() => {
-        loadingScreen.classList.add("is-hidden");
+      playLoading(LOADING_ASSETS.intro, 1800, () => {
         roleScreen.classList.remove("is-hidden");
-      }, 1800);
+      });
     });
   }
 
-  // 點擊「男僕」或「女僕」
+  // 點擊男僕 / 女僕：依選擇切換「男僕或女僕動畫」→ 進入第 1 天
   roleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      window.playerRole = btn.dataset.role; // 存下 "footman" 或 "maid"
-      console.log("玩家選擇的角色：", window.playerRole);
-
-      // 這裡之後會接第 1 天劇情！目前先用 Loading 過場測試
-      loadingScreen.classList.remove("is-hidden");
+      const selectedRole = btn.dataset.role; // "footman" 或 "maid"
+      window.playerRole = selectedRole;
       roleScreen.classList.add("is-hidden");
 
-      setTimeout(() => {
-        loadingScreen.classList.add("is-hidden");
-        alert(
-          window.playerRole === "footman"
-            ? "已選擇：男僕（接下來準備進入第 1 天！）"
-            : "已選擇：女僕（接下來準備進入第 1 天！）"
-        );
-      }, 1000);
+      const nextAsset =
+        selectedRole === "maid" ? LOADING_ASSETS.maid : LOADING_ASSETS.footman;
+
+      playLoading(nextAsset, 1800, () => {
+        // 這裡之後直接接「第 1 天」畫面顯示的函式！
+        console.log("準備進入第 1 天，角色：", window.playerRole);
+      });
     });
   });
 })();
