@@ -78,9 +78,9 @@ if (soundBtn) {
 
   // 這裡集中放三個轉場動畫的檔名（之後換檔名只要改這三行！）
   const LOADING_ASSETS = {
-    intro: "loading-intro.gif",     // 1. 選角前的固定轉場動畫
-    footman: "loading-footman.gif", // 2. 選男僕後的轉場動畫
-    maid: "loading-maid.gif",       // 3. 選女僕後的轉場動畫
+    intro: "mopload.gif",     // 1. 選角前的固定轉場動畫
+    valet: "valetload.gif", // 2. 選男僕後的轉場動畫
+    maid: "maidload.gif",       // 3. 選女僕後的轉場動畫
   };
 
   window.playerRole = null;
@@ -125,7 +125,7 @@ if (soundBtn) {
       roleScreen.classList.add("is-hidden");
 
       const nextAsset =
-        selectedRole === "maid" ? LOADING_ASSETS.maid : LOADING_ASSETS.footman;
+        selectedRole === "maid" ? LOADING_ASSETS.maid : LOADING_ASSETS.valet;
 
       playLoading(nextAsset, 1800, () => {
         // 這裡之後直接接「第 1 天」畫面顯示的函式！
