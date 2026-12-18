@@ -48,16 +48,7 @@
   }
 })();
 
-// 2. Start 按鈕點擊事件（之後接上 Day 1 劇情時，把這裡改成切換到遊戲畫面）
-const startBtn = document.getElementById("start-btn");
-if (startBtn) {
-  startBtn.addEventListener("click", () => {
-    // 之後這裡會呼叫開始遊戲函式，例如：enterDay(1);
-    console.log("Start clicked - 準備進入第 1 天");
-  });
-}
-
-// 3. 角落音效開關狀態切換（之後接上實際 Audio 物件）
+// 角落音效開關狀態切換（之後接上實際 Audio 物件）
 const soundBtn = document.getElementById("sound-toggle");
 let isSoundOn = true;
 if (soundBtn) {
@@ -66,6 +57,7 @@ if (soundBtn) {
     soundBtn.classList.toggle("is-muted", !isSoundOn);
   });
 }
+
 // ==========================================
 // 【區塊 2】三段式 Loading 轉場與選角邏輯
 // ==========================================
@@ -78,13 +70,14 @@ if (soundBtn) {
 
   // 這裡集中放三個轉場動畫的檔名（之後換檔名只要改這三行！）
   const LOADING_ASSETS = {
-    intro: "mopload.gif",     // 1. 選角前的固定轉場動畫
+    intro: "mopload.gif",   // 1. 選角前的固定轉場動畫
     valet: "valetload.gif", // 2. 選男僕後的轉場動畫
-    maid: "maidload.gif",       // 3. 選女僕後的轉場動畫
+    maid: "maidload.gif",   // 3. 選女僕後的轉場動畫
   };
 
   window.playerRole = null;
   let loadingTimer = null;
+  let isTransitioning = false;
 
   // 共用轉場函式：先換好動畫圖檔 → 顯示 Loading → 結束後執行 callback
   function playLoading(assetSrc, durationMs, onComplete) {
@@ -92,6 +85,8 @@ if (soundBtn) {
       if (typeof onComplete === "function") onComplete();
       return;
     }
+
+    isTransitioning = true;
 
     if (loadingMedia && assetSrc) {
       loadingMedia.src = assetSrc;
@@ -102,6 +97,7 @@ if (soundBtn) {
 
     loadingTimer = setTimeout(() => {
       loadingScreen.classList.add("is-hidden");
+      isTransitioning = false;
       if (typeof onComplete === "function") {
         onComplete();
       }
@@ -111,6 +107,7 @@ if (soundBtn) {
   // 點擊 Start：播「固定第一支動畫」→ 進入選角色畫面
   if (startBtn && roleScreen) {
     startBtn.addEventListener("click", () => {
+      if (isTransitioning) return;
       playLoading(LOADING_ASSETS.intro, 1800, () => {
         roleScreen.classList.remove("is-hidden");
       });
@@ -118,8 +115,9 @@ if (soundBtn) {
   }
 
   // 點擊男僕 / 女僕：依選擇切換「男僕或女僕動畫」→ 進入第 1 天
-    roleBtns.forEach((btn) => {
+  roleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (isTransitioning) return;
       const selectedRole = btn.dataset.role; // "valet" 或 "maid"
       window.playerRole = selectedRole;
       roleScreen.classList.add("is-hidden");
@@ -133,3 +131,4 @@ if (soundBtn) {
       });
     });
   });
+})();
