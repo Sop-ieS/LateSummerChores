@@ -343,7 +343,7 @@ body {
 .intro-bg {
   position: absolute;
   inset: 0;
-  background: #0b0908;
+  background: url(none) center / cover no-repeat;/*欸欸欸欸欸欸欸欸欸欸要改圖喔要改圖喔*/
   transition: filter 1.2s ease;
 }
 
@@ -389,11 +389,9 @@ body {
   position: absolute;
   inset: 0;
   z-index: 15;
-  background: #0b0908;
+  background: #050404;
   pointer-events: none;
-  /* 中央鏤空橢圓的遮罩 */
-  -webkit-mask-image: radial-gradient(ellipse 65% 2% at 50% 50%, transparent 98%, black 100%);
-  mask-image: radial-gradient(ellipse 65% 2% at 50% 50%, transparent 98%, black 100%);
+  clip-path: ellipse(100% 0% at 50% 50%);
 }
 
 .eyelid-overlay.is-opening {
