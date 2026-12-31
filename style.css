@@ -354,11 +354,36 @@ body {
   position: absolute;
   inset: 0;
   background-color: #050404;
-  background-image: url("playerroomfrontnback.PNG");
+  background-image: none;
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;
-  transition: filter 1.2s ease;
+  opacity: 0;
+  transition: filter 1.2s ease, opacity 0.4s ease;
+}
+
+.intro-bg.is-visible {
+  opacity: 1;
+}
+
+/* 睜眼期間蓋在底圖上的 70% 黑幕 */
+.wake-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  background: rgba(5, 4, 4, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.wake-veil.is-active {
+  opacity: 1;
+}
+
+.wake-veil.is-clearing {
+  opacity: 0;
+  transition: opacity 1.4s ease;
 }
 
 /* 剛睜眼時的模糊效果 */
