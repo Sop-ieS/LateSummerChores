@@ -17,7 +17,7 @@
     if (roll < 0.1) {
       // 【偶爾出現】半透明超大圓光點（約 10% 機率）
       dot.className = "dust dust--orb";
-      size = (Math.random() * 95 + 105).toFixed(1); // 45px ~ 80px（更有大型散景光斑感）
+      size = (Math.random() * 95 + 105).toFixed(1); // 105px ~ 200px（大型散景光斑感）
       maxOpacity = (Math.random() * 0.14 + 0.12).toFixed(2); // 半透明：0.12 ~ 0.26
     } else if (roll < 0.4) {
       // 【較大顆】原本設定的較大微粒（約 30% 機率）
@@ -125,7 +125,7 @@ if (soundBtn) {
       const nextAsset =
         selectedRole === "maid" ? LOADING_ASSETS.maid : LOADING_ASSETS.valet;
 
-           playLoading(nextAsset, 1800, () => {
+      playLoading(nextAsset, 1800, () => {
         if (typeof window.startDay1Intro === "function") {
           window.startDay1Intro();
         }
@@ -133,6 +133,7 @@ if (soundBtn) {
     });
   });
 })();
+
 // ==========================================
 // 【區塊 4】第 1 天開場演出控制器
 // ==========================================
@@ -140,7 +141,6 @@ if (soundBtn) {
   const introScreen = document.getElementById("day1-intro");
   const introText = document.getElementById("intro-text");
   const introBg = document.getElementById("intro-bg");
-  const eyelid = document.getElementById("eyelid-overlay");
   const eyelid = document.getElementById("eyelid-overlay");
   const wakeVeil = document.getElementById("wake-veil");
 
@@ -158,12 +158,13 @@ if (soundBtn) {
   let isWaking = false;
   let fadeTimer = null;
 
-// 開始播第 1 天開場（提供給選角轉場結束後呼叫）
+  // 開始播第 1 天開場（提供給選角轉場結束後呼叫）
   window.startDay1Intro = function () {
     if (!introScreen) return;
     stepIndex = 0;
     isFading = false;
     isWaking = false;
+
     // 文字階段保持純黑，不先顯示 A1 底圖
     if (introBg) {
       introBg.style.backgroundImage = "";
@@ -172,14 +173,9 @@ if (soundBtn) {
     if (wakeVeil) {
       wakeVeil.classList.remove("is-active", "is-clearing");
     }
-
-    // 讓睜眼動畫背景先帶入 A1 底圖並維持模糊
-    if (introBg) {
-      introBg.style.backgroundImage = `url("${WALL_BG.A1}")`;
-      introBg.classList.add("is-blurry");
-    }
     if (eyelid) {
-      eyelid.classList.remove("is-hidden", "is-opening");
+      eyelid.classList.add("is-hidden");
+      eyelid.classList.remove("is-opening");
     }
 
     introScreen.classList.remove("is-hidden");
@@ -188,7 +184,7 @@ if (soundBtn) {
 
   function showStep(index) {
     const step = INTRO_STEPS[index];
-if (!step) {
+    if (!step) {
       if (window.RoomSceneRouter && typeof window.RoomSceneRouter.openRoomAtA1 === "function") {
         window.RoomSceneRouter.openRoomAtA1();
       } else {
@@ -218,31 +214,6 @@ if (!step) {
         introText.style.filter = "none";
       }
     } else if (step.type === "wake") {
-      isWaking = true;
-      introText.textContent = "";
-
-      // 先讓背景模糊，再播睜眼＋眨一下
-      if (introBg) introBg.classList.add("is-blurry");
-      if (eyelid) {
-        eyelid.classList.remove("is-hidden", "is-opening");
-        void eyelid.offsetWidth;
-        eyelid.classList.add("is-opening");
-      }
-
-      // 眼睛眨開後半段慢慢對焦變清晰
-      setTimeout(() => {
-        if (introBg) introBg.classList.remove("is-blurry");
-      }, 1100);
-
-      setTimeout(() => {
-        if (eyelid) eyelid.classList.add("is-hidden");
-        isWaking = false;
-        stepIndex++;
-        showStep(stepIndex);
-      }, 2250);
-    }
-  }
-  } else if (step.type === "wake") {
       isWaking = true;
       introText.textContent = "";
 
@@ -277,6 +248,7 @@ if (!step) {
         showStep(stepIndex);
       }, 2250);
     }
+  }
 
   // 點螢幕任何地方推進
   if (introScreen) {
@@ -292,148 +264,5 @@ if (!step) {
         isFading = false;
         return;
       }
-
       // 進入下一則
-      stepIndex++;
-      showStep(stepIndex);
-    });
-  }
-})();
-const WALL_ORDER = ["A1", "B1", "A2", "B2"];
-
-const WALL_BG = {
-  A1: "playerroomfrontnback.PNG",
-  A2: "playerroomfrontnback.PNG",
-  B1: "playerroomleftnright.PNG",
-  B2: "playerroomleftnright.PNG",
-};
-
-const CLOSEUP_RETURN_WALL = {
-  door_corridor: "A1",
-  bed: "A2",
-  desk: "B1",
-  luggage: "B2",
-};
-
-const sceneState = {
-  wallIndex: 0,          // 0 = A1
-  closeup: null,         // null | 'bed' | 'desk' | 'luggage' | 'door_corridor'
-  canExitDoor: false,    // 外部可更新（鋪床＆換裝完成後設 true）
-  isTransitioning: false,
-};
-
-const els = {
-  intro: document.getElementById("day1-intro"),
-  introBg: document.querySelector("#day1-intro .intro-bg"),
-  roomScreen: document.getElementById("room-screen"),
-  roomStage: document.getElementById("room-stage"),
-  roomWallBg: document.getElementById("room-wall-bg"),
-  closeupLayer: document.getElementById("closeup-layer"),
-  exitCloseupBtn: document.getElementById("exit-closeup-btn"),
-  blackout: document.getElementById("blackout-fade"),
-};
-
-function currentWallId() {
-  return WALL_ORDER[sceneState.wallIndex];
-}
-
-// 1. 睜眼動畫時先讓 A1 底圖隱約出現
-function prepareIntroWithA1() {
-  if (els.introBg) {
-    els.introBg.style.backgroundImage = `url("${WALL_BG.A1}")`;
-    els.introBg.classList.add("is-blurry");
-  }
-}
-
-// 2. 渲染目前牆面（左右轉向不走黑屏）
-function renderWall() {
-  const wallId = currentWallId();
-  sceneState.closeup = null;
-  els.roomStage.classList.remove("is-closeup");
-  els.closeupLayer.style.backgroundImage = "";
-  els.roomWallBg.style.backgroundImage = `url("${WALL_BG[wallId]}")`;
-  document.dispatchEvent(new CustomEvent("room:wallChanged", { detail: { wallId } }));
-}
-
-function turnWall(delta) {
-  if (sceneState.closeup || sceneState.isTransitioning) return;
-  sceneState.wallIndex = (sceneState.wallIndex + delta + WALL_ORDER.length) % WALL_ORDER.length;
-  renderWall();
-}
-
-// 3. 黑屏轉場工具
-function fadeBlackout(action) {
-  if (sceneState.isTransitioning) return;
-  sceneState.isTransitioning = true;
-  els.blackout.classList.add("is-active");
-
-  setTimeout(() => {
-    action();
-    requestAnimationFrame(() => {
-      els.blackout.classList.remove("is-active");
-      setTimeout(() => {
-        sceneState.isTransitioning = false;
-      }, 360);
-    });
-  }, 360);
-}
-
-// 4. 進入特寫 / 走廊（黑屏轉場）
-function enterCloseup(type, imageUrl = "") {
-  if (type === "door" && !sceneState.canExitDoor) {
-    document.dispatchEvent(new CustomEvent("room:doorBlocked"));
-    return;
-  }
-  const targetType = type === "door" ? "door_corridor" : type;
-
-  fadeBlackout(() => {
-    sceneState.closeup = targetType;
-    els.roomStage.classList.add("is-closeup");
-    els.closeupLayer.style.backgroundImage = imageUrl ? `url("${imageUrl}")` : "";
-    document.dispatchEvent(new CustomEvent("room:closeupEntered", { detail: { type: targetType } }));
-  });
-}
-
-// 5. 從上方限定區退出特寫（黑屏轉場回對應牆面）
-function exitCloseup() {
-  if (!sceneState.closeup || sceneState.isTransitioning) return;
-  const returnWall = CLOSEUP_RETURN_WALL[sceneState.closeup] || "A1";
-  const prevType = sceneState.closeup;
-
-  fadeBlackout(() => {
-    sceneState.wallIndex = WALL_ORDER.indexOf(returnWall);
-    sceneState.closeup = null;
-    els.roomStage.classList.remove("is-closeup");
-    els.closeupLayer.style.backgroundImage = "";
-    els.roomWallBg.style.backgroundImage = `url("${WALL_BG[returnWall]}")`;
-    document.dispatchEvent(
-      new CustomEvent("room:closeupExited", { detail: { from: prevType, wallId: returnWall } })
-    );
-  });
-}
-
-// 睜眼動畫結束後呼叫此函式進入 A1
-function openRoomAtA1() {
-  sceneState.wallIndex = 0;
-  els.intro?.classList.add("is-hidden");
-  els.roomScreen?.classList.remove("is-hidden");
-  renderWall();
-}
-
-// 事件綁定
-document.querySelectorAll(".nav-zone[data-turn]").forEach((btn) => {
-  btn.addEventListener("click", () => turnWall(Number(btn.dataset.turn)));
-});
-els.exitCloseupBtn?.addEventListener("click", exitCloseup);
-
-window.RoomSceneRouter = {
-  prepareIntroWithA1,
-  openRoomAtA1,
-  turnWall,
-  enterCloseup,
-  exitCloseup,
-  setCanExitDoor(val) {
-    sceneState.canExitDoor = Boolean(val);
-  },
-  getState: () => ({ ...sceneState, wallId: currentWallId() }),
-};
+      step
