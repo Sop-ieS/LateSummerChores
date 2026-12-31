@@ -241,3 +241,141 @@ if (soundBtn) {
     });
   }
 })();
+const WALL_ORDER = ["A1", "B1", "A2", "B2"];
+
+const WALL_BG = {
+  A1: "playerroomfrontback.PNG",
+  A2: "playerroomfrontback.PNG",
+  B1: "playerroomleftright.PNG",
+  B2: "playerroomleftright.PNG",
+};
+
+const CLOSEUP_RETURN_WALL = {
+  door_corridor: "A1",
+  bed: "A2",
+  desk: "B1",
+  luggage: "B2",
+};
+
+const sceneState = {
+  wallIndex: 0,          // 0 = A1
+  closeup: null,         // null | 'bed' | 'desk' | 'luggage' | 'door_corridor'
+  canExitDoor: false,    // 外部可更新（鋪床＆換裝完成後設 true）
+  isTransitioning: false,
+};
+
+const els = {
+  intro: document.getElementById("day1-intro"),
+  introBg: document.querySelector("#day1-intro .intro-bg"),
+  roomScreen: document.getElementById("room-screen"),
+  roomStage: document.getElementById("room-stage"),
+  roomWallBg: document.getElementById("room-wall-bg"),
+  closeupLayer: document.getElementById("closeup-layer"),
+  exitCloseupBtn: document.getElementById("exit-closeup-btn"),
+  blackout: document.getElementById("blackout-fade"),
+};
+
+function currentWallId() {
+  return WALL_ORDER[sceneState.wallIndex];
+}
+
+// 1. 睜眼動畫時先讓 A1 底圖隱約出現
+function prepareIntroWithA1() {
+  if (els.introBg) {
+    els.introBg.style.backgroundImage = `url("${WALL_BG.A1}")`;
+    els.introBg.classList.add("is-blurry");
+  }
+}
+
+// 2. 渲染目前牆面（左右轉向不走黑屏）
+function renderWall() {
+  const wallId = currentWallId();
+  sceneState.closeup = null;
+  els.roomStage.classList.remove("is-closeup");
+  els.closeupLayer.style.backgroundImage = "";
+  els.roomWallBg.style.backgroundImage = `url("${WALL_BG[wallId]}")`;
+  document.dispatchEvent(new CustomEvent("room:wallChanged", { detail: { wallId } }));
+}
+
+function turnWall(delta) {
+  if (sceneState.closeup || sceneState.isTransitioning) return;
+  sceneState.wallIndex = (sceneState.wallIndex + delta + WALL_ORDER.length) % WALL_ORDER.length;
+  renderWall();
+}
+
+// 3. 黑屏轉場工具
+function fadeBlackout(action) {
+  if (sceneState.isTransitioning) return;
+  sceneState.isTransitioning = true;
+  els.blackout.classList.add("is-active");
+
+  setTimeout(() => {
+    action();
+    requestAnimationFrame(() => {
+      els.blackout.classList.remove("is-active");
+      setTimeout(() => {
+        sceneState.isTransitioning = false;
+      }, 360);
+    });
+  }, 360);
+}
+
+// 4. 進入特寫 / 走廊（黑屏轉場）
+function enterCloseup(type, imageUrl = "") {
+  if (type === "door" && !sceneState.canExitDoor) {
+    document.dispatchEvent(new CustomEvent("room:doorBlocked"));
+    return;
+  }
+  const targetType = type === "door" ? "door_corridor" : type;
+
+  fadeBlackout(() => {
+    sceneState.closeup = targetType;
+    els.roomStage.classList.add("is-closeup");
+    els.closeupLayer.style.backgroundImage = imageUrl ? `url("${imageUrl}")` : "";
+    document.dispatchEvent(new CustomEvent("room:closeupEntered", { detail: { type: targetType } }));
+  });
+}
+
+// 5. 從上方限定區退出特寫（黑屏轉場回對應牆面）
+function exitCloseup() {
+  if (!sceneState.closeup || sceneState.isTransitioning) return;
+  const returnWall = CLOSEUP_RETURN_WALL[sceneState.closeup] || "A1";
+  const prevType = sceneState.closeup;
+
+  fadeBlackout(() => {
+    sceneState.wallIndex = WALL_ORDER.indexOf(returnWall);
+    sceneState.closeup = null;
+    els.roomStage.classList.remove("is-closeup");
+    els.closeupLayer.style.backgroundImage = "";
+    els.roomWallBg.style.backgroundImage = `url("${WALL_BG[returnWall]}")`;
+    document.dispatchEvent(
+      new CustomEvent("room:closeupExited", { detail: { from: prevType, wallId: returnWall } })
+    );
+  });
+}
+
+// 睜眼動畫結束後呼叫此函式進入 A1
+function openRoomAtA1() {
+  sceneState.wallIndex = 0;
+  els.intro?.classList.add("is-hidden");
+  els.roomScreen?.classList.remove("is-hidden");
+  renderWall();
+}
+
+// 事件綁定
+document.querySelectorAll(".nav-zone[data-turn]").forEach((btn) => {
+  btn.addEventListener("click", () => turnWall(Number(btn.dataset.turn)));
+});
+els.exitCloseupBtn?.addEventListener("click", exitCloseup);
+
+window.RoomSceneRouter = {
+  prepareIntroWithA1,
+  openRoomAtA1,
+  turnWall,
+  enterCloseup,
+  exitCloseup,
+  setCanExitDoor(val) {
+    sceneState.canExitDoor = Boolean(val);
+  },
+  getState: () => ({ ...sceneState, wallId: currentWallId() }),
+};
