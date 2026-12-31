@@ -432,3 +432,101 @@ body {
     opacity: 0;
   }
 }
+/* ========================================== */
+/* 【區塊 5】房間四面牆、限定區與黑屏轉場        */
+/* ========================================== */
+
+#room-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  background: #050404;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  background: #050404;
+  overflow: hidden;
+}
+
+.room-wall-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: opacity 0.25s ease;
+}
+
+.room-props-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* 牆面轉向限定區：最左 / 最右（無黑屏） */
+.nav-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  z-index: 5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.nav-zone--left { left: 0; }
+.nav-zone--right { right: 0; }
+
+/* 特寫離開限定區：最上（進入床/桌/行李箱後退出） */
+.exit-top-zone {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 14%;
+  z-index: 6;
+  background: rgba(0, 0, 0, 0.01);
+  border: 0;
+  cursor: pointer;
+  display: none;
+}
+.room-stage.is-closeup .exit-top-zone {
+  display: block;
+}
+
+/* 特寫視角層 */
+.closeup-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  background-color: #050404;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.room-stage.is-closeup .closeup-layer {
+  display: block;
+}
+
+/* 黑屏轉場遮罩（僅門/床/桌/行李箱使用） */
+.blackout-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #050404;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.blackout-fade.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
