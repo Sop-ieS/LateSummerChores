@@ -2,7 +2,9 @@
 /* 【區塊 1】16:9 外框、背景圖與塵埃動畫設定      */
 /* ========================================== */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -338,12 +340,23 @@ body {
 #day1-intro {
   cursor: pointer;
   user-select: none; /* 防止連點時不小心選取到文字 */
+  background: #050404;
+  backdrop-filter: none;
+}
+
+#day1-intro:not(.is-hidden) {
+  opacity: 1;
+  visibility: visible;
 }
 
 .intro-bg {
   position: absolute;
   inset: 0;
-  background: url(none) center / cover no-repeat;/*欸欸欸欸欸欸欸欸欸欸要改圖喔要改圖喔*/
+  background-color: #050404;
+  background-image: url("A1檔名.png"); /* 等接四面牆底圖時，再在 JS 或這裡換成 url(...) */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   transition: filter 1.2s ease;
 }
 
