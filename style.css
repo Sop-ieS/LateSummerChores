@@ -353,7 +353,7 @@ body {
   position: absolute;
   inset: 0;
   background-color: #050404;
-  background-image: url("A1檔名.png"); /* 等接四面牆底圖時，再在 JS 或這裡換成 url(...) */
+  background-image: url("playerroomfrontback.PNG"); /* 等接四面牆底圖時，再在 JS 或這裡換成 url(...) */
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
