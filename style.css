@@ -333,13 +333,14 @@ body {
   letter-spacing: 0.12em;
   color: rgba(235, 226, 211, 0.65);
 }
+
 /* ========================================== */
 /* 【區塊 4】第 1 天開場文字與模糊睜眼動畫        */
 /* ========================================== */
 
 #day1-intro {
   cursor: pointer;
-  user-select: none; /* 防止連點時不小心選取到文字 */
+  user-select: none;
   background: #050404;
   backdrop-filter: none;
 }
@@ -349,7 +350,6 @@ body {
   visibility: visible;
 }
 
-/* 讓睜眼底圖與正式牆面底圖比例一致，切換時不會跳一下 */
 .intro-bg {
   position: absolute;
   inset: 0;
@@ -364,6 +364,41 @@ body {
 
 .intro-bg.is-visible {
   opacity: 1;
+}
+
+.intro-bg.is-blurry {
+  filter: blur(8px);
+}
+
+.intro-text-box {
+  position: relative;
+  z-index: 12;
+  max-width: 72%;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.intro-text {
+  font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  color: #f3ece0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.intro-text.is-fade-in {
+  animation: textFadeIn 1.4s ease forwards;
+}
+
+@keyframes textFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
 }
 
 /* 睜眼期間蓋在底圖上的 70% 黑幕 */
@@ -386,43 +421,6 @@ body {
   transition: opacity 1.4s ease;
 }
 
-/* 剛睜眼時的模糊效果 */
-.intro-bg.is-blurry {
-  filter: blur(8px);
-}
-
-.intro-text-box {
-  position: relative;
-  z-index: 12;
-  max-width: 72%;
-  text-align: center;
-  padding: 1.5rem;
-}
-
-.intro-text {
-  font-size: clamp(1.35rem, 2.8vw, 2.1rem);
-  letter-spacing: 0.14em;
-  line-height: 1.8;
-  color: #f3ece0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-}
-
-/* 「」內對話／想法：慢慢浮現 */
-.intro-text.is-fade-in {
-  animation: textFadeIn 1.4s ease forwards;
-}
-
-@keyframes textFadeIn {
-  0% {
-    opacity: 0;
-    filter: blur(3px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
 /* 橢圓眼皮遮罩（睜眼＋眨一下＋微模糊） */
 .eyelid-overlay {
   position: absolute;
@@ -443,21 +441,19 @@ body {
     opacity: 1;
   }
   30% {
-    /* 稍微撐開 */
     clip-path: ellipse(100% 22% at 50% 50%);
     opacity: 1;
   }
   52% {
-    /* 眨一下閉回去 */
     clip-path: ellipse(100% 6% at 50% 50%);
     opacity: 1;
   }
   100% {
-    /* 完全睜開淡出 */
     clip-path: ellipse(140% 140% at 50% 50%);
     opacity: 0;
   }
 }
+
 /* ========================================== */
 /* 【區塊 5】房間四面牆、限定區與黑屏轉場        */
 /* ========================================== */
@@ -467,6 +463,7 @@ body {
   inset: 0;
   z-index: 20;
   background: #050404;
+  backdrop-filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -496,7 +493,6 @@ body {
   z-index: 2;
 }
 
-/* 牆面轉向限定區：最左 / 最右（無黑屏） */
 .nav-zone {
   position: absolute;
   top: 0;
@@ -507,10 +503,15 @@ body {
   border: 0;
   cursor: pointer;
 }
-.nav-zone--left { left: 0; }
-.nav-zone--right { right: 0; }
 
-/* 特寫離開限定區：最上（進入床/桌/行李箱後退出） */
+.nav-zone--left {
+  left: 0;
+}
+
+.nav-zone--right {
+  right: 0;
+}
+
 .exit-top-zone {
   position: absolute;
   top: 0;
@@ -523,11 +524,11 @@ body {
   cursor: pointer;
   display: none;
 }
+
 .room-stage.is-closeup .exit-top-zone {
   display: block;
 }
 
-/* 特寫視角層 */
 .closeup-layer {
   position: absolute;
   inset: 0;
@@ -538,11 +539,11 @@ body {
   background-size: contain;
   background-repeat: no-repeat;
 }
+
 .room-stage.is-closeup .closeup-layer {
   display: block;
 }
 
-/* 黑屏轉場遮罩（僅門/床/桌/行李箱使用） */
 .blackout-fade {
   position: fixed;
   inset: 0;
@@ -552,6 +553,7 @@ body {
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
+
 .blackout-fade.is-active {
   opacity: 1;
   pointer-events: auto;
