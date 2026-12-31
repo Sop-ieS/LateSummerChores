@@ -156,21 +156,34 @@ if (soundBtn) {
   let isWaking = false;
   let fadeTimer = null;
 
-  // 開始播第 1 天開場（提供給選角轉場結束後呼叫）
+// 開始播第 1 天開場（提供給選角轉場結束後呼叫）
   window.startDay1Intro = function () {
     if (!introScreen) return;
     stepIndex = 0;
     isFading = false;
     isWaking = false;
+
+    // 讓睜眼動畫背景先帶入 A1 底圖並維持模糊
+    if (introBg) {
+      introBg.style.backgroundImage = `url("${WALL_BG.A1}")`;
+      introBg.classList.add("is-blurry");
+    }
+    if (eyelid) {
+      eyelid.classList.remove("is-hidden", "is-opening");
+    }
+
     introScreen.classList.remove("is-hidden");
     showStep(stepIndex);
   };
 
   function showStep(index) {
     const step = INTRO_STEPS[index];
-    if (!step) {
-      // 開場結束，之後這裡直接接「四面空間」房間！
-      console.log("開場結束，準備進入四面空間");
+if (!step) {
+      if (window.RoomSceneRouter && typeof window.RoomSceneRouter.openRoomAtA1 === "function") {
+        window.RoomSceneRouter.openRoomAtA1();
+      } else {
+        console.log("開場結束，準備進入四面空間");
+      }
       return;
     }
 
