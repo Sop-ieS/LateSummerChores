@@ -141,6 +141,8 @@ if (soundBtn) {
   const introText = document.getElementById("intro-text");
   const introBg = document.getElementById("intro-bg");
   const eyelid = document.getElementById("eyelid-overlay");
+  const eyelid = document.getElementById("eyelid-overlay");
+  const wakeVeil = document.getElementById("wake-veil");
 
   // 劇本清單（之後想加台詞直接往陣列裡塞）
   const INTRO_STEPS = [
@@ -162,6 +164,14 @@ if (soundBtn) {
     stepIndex = 0;
     isFading = false;
     isWaking = false;
+    // 文字階段保持純黑，不先顯示 A1 底圖
+    if (introBg) {
+      introBg.style.backgroundImage = "";
+      introBg.classList.remove("is-visible", "is-blurry");
+    }
+    if (wakeVeil) {
+      wakeVeil.classList.remove("is-active", "is-clearing");
+    }
 
     // 讓睜眼動畫背景先帶入 A1 底圖並維持模糊
     if (introBg) {
@@ -232,6 +242,41 @@ if (!step) {
       }, 2250);
     }
   }
+  } else if (step.type === "wake") {
+      isWaking = true;
+      introText.textContent = "";
+
+      if (introBg) {
+        introBg.style.backgroundImage = `url("${WALL_BG.A1}")`;
+        introBg.classList.add("is-visible", "is-blurry");
+      }
+      if (wakeVeil) {
+        wakeVeil.classList.remove("is-clearing");
+        wakeVeil.classList.add("is-active");
+      }
+      if (eyelid) {
+        eyelid.classList.remove("is-hidden", "is-opening");
+        void eyelid.offsetWidth;
+        eyelid.classList.add("is-opening");
+      }
+
+      // 眨開後半段：退掉 70% 黑幕、慢慢對焦
+      setTimeout(() => {
+        if (wakeVeil) {
+          wakeVeil.classList.remove("is-active");
+          wakeVeil.classList.add("is-clearing");
+        }
+        if (introBg) introBg.classList.remove("is-blurry");
+      }, 900);
+
+      // 完全睜開後底圖完整呈現，再切進正式房間 A1
+      setTimeout(() => {
+        if (eyelid) eyelid.classList.add("is-hidden");
+        isWaking = false;
+        stepIndex++;
+        showStep(stepIndex);
+      }, 2250);
+    }
 
   // 點螢幕任何地方推進
   if (introScreen) {
