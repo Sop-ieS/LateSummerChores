@@ -97,20 +97,20 @@
     <!-- 背景先用深色，之後接四面空間時直接換底圖 -->
     <div id="intro-bg" class="intro-bg"></div>
 
-    <!-- 橢圓眼皮遮罩 -->
-    <div id="eyelid-overlay" class="eyelid-overlay is-hidden" aria-hidden="true"></div>
-
     <!-- 置中文字區（點螢幕任何地方都能推進） -->
     <div id="intro-text-box" class="intro-text-box">
       <p id="intro-text" class="intro-text"></p>
     </div>
+
+    <!-- 睜眼期間 70% 黑幕與橢圓眼皮遮罩 -->
+    <div id="wake-veil" class="wake-veil" aria-hidden="true"></div>
+    <div id="eyelid-overlay" class="eyelid-overlay is-hidden" aria-hidden="true"></div>
   </div>
 
-  <!-- 連結外部遊戲邏輯 -->
-  <script src="script.js"></script>
-</body>
-</html>
-<div id="blackout-fade" class="blackout-fade" aria-hidden="true"></div>
+  <!-- ========================================== -->
+  <!-- 【區塊 5】黑屏轉場與玩家房間四面舞台             -->
+  <!-- ========================================== -->
+  <div id="blackout-fade" class="blackout-fade" aria-hidden="true"></div>
 
   <section id="room-screen" class="screen-overlay is-hidden" aria-label="玩家房間">
     <div id="room-stage" class="room-stage">
