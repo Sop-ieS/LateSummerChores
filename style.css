@@ -349,13 +349,14 @@ body {
   visibility: visible;
 }
 
+/* 讓睜眼底圖與正式牆面底圖比例一致，切換時不會跳一下 */
 .intro-bg {
   position: absolute;
   inset: 0;
   background-color: #050404;
-  background-image: url("playerroomfrontback.PNG"); /* 等接四面牆底圖時，再在 JS 或這裡換成 url(...) */
+  background-image: url("playerroomfrontback.PNG");
   background-position: center;
-  background-size: cover;
+  background-size: contain;
   background-repeat: no-repeat;
   transition: filter 1.2s ease;
 }
@@ -439,7 +440,7 @@ body {
 #room-screen {
   position: fixed;
   inset: 0;
-  z-index: 12;
+  z-index: 20;
   background: #050404;
   display: flex;
   align-items: center;
