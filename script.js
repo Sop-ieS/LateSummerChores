@@ -257,10 +257,10 @@ if (!step) {
 const WALL_ORDER = ["A1", "B1", "A2", "B2"];
 
 const WALL_BG = {
-  A1: "playerroomfrontback.PNG",
-  A2: "playerroomfrontback.PNG",
-  B1: "playerroomleftright.PNG",
-  B2: "playerroomleftright.PNG",
+  A1: "playerroomfrontnback.PNG",
+  A2: "playerroomfrontnback.PNG",
+  B1: "playerroomleftnright.PNG",
+  B2: "playerroomleftnright.PNG",
 };
 
 const CLOSEUP_RETURN_WALL = {
